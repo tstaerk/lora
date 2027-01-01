@@ -20,6 +20,16 @@ python -m pip install 'transformers>=4.51' peft
 
 The first invocation downloads [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) from Hugging Face. Subsequent invocations use the local cache.
 
+## Run completely offline
+
+Run `python ask.py "Hello"` once while online to populate the model cache. After that, enable [Hugging Face offline mode](https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hf_hub_offline) before training or querying:
+
+```bash
+export HF_HUB_OFFLINE=1
+```
+
+Both scripts will use cached model files without contacting the Hugging Face Hub. No access token is required. If a necessary file is missing from the cache, the script fails instead of downloading it. The setting applies to the current shell; set it again in each new terminal.
+
 ## Ask, train, ask
 
 ```bash
@@ -37,6 +47,7 @@ One step on one sentence does not guarantee that the model learns the fact or ca
 ```bash
 cd lora
 source .venv/bin/activate
+export HF_HUB_OFFLINE=1
 ```
 
 For a fresh baseline, move the `lora-adapter/` directory elsewhere before running `ask.py`. Do not commit the virtual environment or private trained adapters to GitHub.
